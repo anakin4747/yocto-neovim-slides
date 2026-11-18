@@ -1,0 +1,287 @@
+/*
+ * @theme yp-summit
+ * @size 16:9 1280px 720px
+ * @auto-scaling true
+ *
+ * Marp theme recreating the Yocto Project Summit slide template.
+ * Background images, colours and placeholder positions are taken from the
+ * Yocto Project DevDay EU2020 template. See template/NOTICE.md.
+ *
+ * Positions are converted from the template's EMU coordinates
+ * (9144000 EMU = 1280px) and font sizes from points (1pt = 16/9 px).
+ *
+ * Image URLs are relative to the Markdown file in the repository root.
+ *
+ * Slide classes (use with <!-- _class: NAME -->):
+ *   (default)  Title and Content
+ *   title      Title Slide: h1 = title, h2 = speaker, p = event
+ *   divider    Section divider, variants: divider-2, divider-3, divider-4
+ *   final      Final "thank you" slide
+ */
+
+@import 'default';
+
+:root {
+  --yp-blue: #0098db;
+  --yp-dark: #37424a;
+  --yp-grey: #414141;
+  --yp-amber: #eaab00;
+  --yp-light: #d4d4d3;
+  --yp-white: #ffffff;
+}
+
+/* ---- Title and Content (default) ---------------------------------------- */
+
+section {
+  width: 1280px;
+  height: 720px;
+  box-sizing: border-box;
+  /* body placeholder: x=448853 y=1034653 w=8233200 h=3399300 EMU */
+  padding: 145px 64px 100px 63px;
+  background: var(--yp-white) url('theme/assets/bg-content.png') no-repeat
+    0 0 / 100% 100%;
+  color: var(--yp-dark);
+  font-family: Arial, 'Liberation Sans', Helvetica, sans-serif;
+  font-size: 36px;
+  line-height: 1.25;
+  justify-content: flex-start;
+}
+
+/* title placeholder: x=454025 y=306388 w=8227500 h=666600 EMU */
+section h1,
+section h2,
+section h3 {
+  position: absolute;
+  top: 43px;
+  left: 64px;
+  right: 64px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--yp-blue);
+  font-size: 56px;
+  font-weight: bold;
+  line-height: 1.1;
+}
+
+section h4 {
+  margin: 0 0 0.4em;
+  color: var(--yp-blue);
+}
+
+section ul,
+section ol {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+section li {
+  color: var(--yp-grey);
+  font-weight: bold;
+}
+
+section li::marker {
+  color: var(--yp-blue);
+}
+
+section li li {
+  font-size: 0.85em;
+  font-weight: normal;
+}
+
+section p {
+  margin: 0 0 0.6em;
+}
+
+section a {
+  color: var(--yp-blue);
+}
+
+/* Code blocks: grey box with a blue border, as in the sample slide */
+section pre {
+  margin: 0.5em 0;
+  padding: 0.6em 0.8em;
+  border: 2px solid var(--yp-blue);
+  border-radius: 0;
+  background: var(--yp-light);
+  color: var(--yp-dark);
+  font-size: 0.7em;
+}
+
+section code {
+  font-family: 'Courier New', 'Liberation Mono', monospace;
+  font-weight: bold;
+}
+
+section :not(pre) > code {
+  padding: 0 0.2em;
+  background: var(--yp-light);
+  color: var(--yp-dark);
+}
+
+/* Footer bar: trademark text on the right, page number on the left */
+section::before {
+  content: 'Yocto Project\00AE  | The Linux Foundation\00AE';
+  position: absolute;
+  right: 32px;
+  bottom: 22px;
+  color: var(--yp-white);
+  font-size: 14px;
+}
+
+section::after {
+  position: absolute;
+  top: auto;
+  right: auto;
+  left: 36px;
+  bottom: 22px;
+  padding: 0;
+  color: var(--yp-white);
+  font-size: 14px;
+}
+
+section > header,
+section > footer {
+  display: none;
+}
+
+/* ---- Title Slide -------------------------------------------------------- */
+
+section.title {
+  padding: 0;
+  background-image: url('theme/assets/bg-title.png');
+  color: var(--yp-white);
+}
+
+section.title::before,
+section.title::after,
+section.final::before,
+section.final::after {
+  content: none;
+}
+
+/* ctrTitle: x=4554036 y=2082363 w=4157100 h=1272600, bottom anchored */
+section.title h1 {
+  top: auto;
+  bottom: 249px;
+  left: auto;
+  right: 61px;
+  width: 582px;
+  color: var(--yp-white);
+  font-size: 43px;
+  text-align: right;
+}
+
+/* subTitle: x=4554033 y=3432343 w=4157100 h=660000 */
+section.title h2 {
+  top: 481px;
+  left: auto;
+  right: 61px;
+  width: 582px;
+  color: var(--yp-blue);
+  font-size: 32px;
+  font-weight: normal;
+  text-align: right;
+}
+
+/* body: x=4554538 y=4254103 w=4159200 h=491700 */
+section.title p {
+  position: absolute;
+  top: 596px;
+  right: 61px;
+  width: 582px;
+  margin: 0;
+  color: var(--yp-amber);
+  font-size: 32px;
+  font-weight: bold;
+  line-height: 1.1;
+  text-align: right;
+}
+
+/* ---- Section dividers --------------------------------------------------- */
+
+section.divider,
+section.divider-2,
+section.divider-3,
+section.divider-4 {
+  background-image: url('theme/assets/bg-divider-1.png');
+  color: var(--yp-white);
+}
+
+section.divider-2 {
+  background-image: url('theme/assets/bg-divider-2.png');
+}
+
+section.divider-3 {
+  background-image: url('theme/assets/bg-divider-3.png');
+}
+
+section.divider-4 {
+  background-image: url('theme/assets/bg-divider-4.png');
+}
+
+section.divider::before,
+section.divider-2::before,
+section.divider-3::before,
+section.divider-4::before {
+  content: 'Yocto Project | The Linux Foundation';
+  bottom: 30px;
+  font-size: 14px;
+}
+
+section.divider::after,
+section.divider-2::after,
+section.divider-3::after,
+section.divider-4::after {
+  content: none;
+}
+
+/* title: x=1833055 y=2243581 w=6846600 h=653400, right aligned */
+section.divider h1,
+section.divider h2,
+section.divider-2 h1,
+section.divider-2 h2,
+section.divider-3 h1,
+section.divider-3 h2,
+section.divider-4 h1,
+section.divider-4 h2 {
+  top: 314px;
+  left: 257px;
+  right: 64px;
+  color: var(--yp-white);
+  font-size: 46px;
+  text-align: right;
+}
+
+/* body: x=1804988 y=3094435 w=6874800 h=650100, right aligned */
+section.divider p,
+section.divider-2 p,
+section.divider-3 p,
+section.divider-4 p {
+  position: absolute;
+  top: 433px;
+  left: 253px;
+  right: 64px;
+  color: var(--yp-white);
+  font-size: 39px;
+  text-align: right;
+}
+
+/* ---- Final Slide -------------------------------------------------------- */
+
+section.final {
+  background-image: url('theme/assets/bg-final.png');
+  color: var(--yp-white);
+}
+
+/* title: x=1872922 y=1928921 w=5720700 h=1283400, centred */
+section.final h1,
+section.final h2 {
+  top: 270px;
+  left: 262px;
+  right: auto;
+  width: 801px;
+  color: var(--yp-white);
+  font-size: 85px;
+  text-align: center;
+}
