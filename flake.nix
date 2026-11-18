@@ -13,11 +13,7 @@
           marp-cli
           chromium
           gnumake
-          unzip
-          libreoffice
-          poppler-utils
         ];
-        # marp-cli renders PDFs through a Chromium-based browser
         CHROME_PATH = "${pkgs.chromium}/bin/chromium";
       };
     };
