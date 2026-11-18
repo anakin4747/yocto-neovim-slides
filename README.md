@@ -1,5 +1,16 @@
+---
+marp: true
+theme: yp-summit
+paginate: true
+---
+
+<!-- _class: title -->
 
 # Configuring Neovim for Yocto Development
+
+Yocto Project *Virtual* Summit 2026.12
+
+---
 
 Vim and Neovim have many great features that make it easy to move around Yocto
 projects but require configuration to make full use of them. This talk will
@@ -35,14 +46,20 @@ This talk will cover:
 [language-server-implementations]: https://microsoft.github.io/language-server-protocol/implementors/servers/
 [vscode-bitbake]: https://github.com/yoctoproject/vscode-bitbake
 
+---
+
 ## vscode-bitbake
 
 Most of the language smart features are provided by the language server
 `language-server-bitbake` from [vscode-bitbake](vscode-bitbake).
 
+---
+
 ## Neovim
 
 Neovim is a fork of Vim with native language server support and Lua.
+
+---
 
 ## Language Servers
 
@@ -60,6 +77,8 @@ language features like:
 You can find a list of some language servers at
 [language server implementations](language-server-implementations).
 
+---
+
 ### Editor Support for Language Servers
 
 VSCode requires an extension to use language servers while Neovim can use
@@ -71,6 +90,8 @@ with Neovim you just install the language servers directly.
 Neovim plugins are more used for functionality that you can't get from language
 servers.
 
+---
+
 ### Language Server Installation
 
 Language servers are just applications so they can be installed however you
@@ -79,6 +100,8 @@ typically install things on Linux.
 I do recommend installing language servers via [Nix](Nix) since somethings
 language servers can have conflicting dependencies that Nix will just magically
 solve for you.
+
+---
 
 ### Language Server Configuration
 
