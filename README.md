@@ -12,11 +12,7 @@ Yocto Project *Virtual* Summit 2026.12
 
 ---
 
-Vim and Neovim have many great features that make it easy to move around Yocto
-projects but require configuration to make full use of them. This talk will
-cover how to configure Neovim to get language smart features for Yocto based
-projects and general tips and tricks for efficient Yocto development in Vim and
-Neovim.
+# Configuring Neovim for Yocto Development
 
 This talk will cover how to configure Neovim to get language smart features for
 Yocto based projects.
@@ -58,6 +54,7 @@ Most of the language smart features are provided by the language server
 ## Neovim
 
 Neovim is a fork of Vim with native language server support and Lua.
+The mainanence is overlapping with Neovim and Vim
 
 ---
 
@@ -71,8 +68,9 @@ language features like:
 - get references
 - rename
 - completion
-- incoming and outgoing calls
 - etc
+
+---
 
 You can find a list of some language servers at
 [language server implementations](language-server-implementations).
@@ -122,6 +120,8 @@ vim.lsp.config('foo_client_config', {
 vim.lsp.enable('foo_client_config')
 ```
 
+---
+
 So for `language-server-bitbake` it would look like this:
 
 ```lua
@@ -132,6 +132,8 @@ vim.lsp.config('bitbake', {
 })
 vim.lsp.enable('bitbake')
 ```
+
+---
 
 So for Yocto here is a list of language servers you could use:
 
