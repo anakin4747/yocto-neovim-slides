@@ -8,7 +8,7 @@ paginate: true
 
 # Configuring Neovim for Yocto Development
 
-Yocto Project *Virtual* Summit 2026.12
+Yocto Project Virtual Summit 2026.12
 
 ---
 
@@ -30,8 +30,7 @@ ul ul { columns: 3; }
   - WKS
   - autotools
   - bpftrace
-  - systemd units
-  - etc
+  - systemd
 - Neovim integration for linting with oelint-adv
 - Intelligent go to file features
 - General Vim tips and tricks for Yocto development
@@ -40,23 +39,35 @@ ul ul { columns: 3; }
 [language-server-implementations]: https://microsoft.github.io/language-server-protocol/implementors/servers/
 [vscode-bitbake]: https://github.com/yoctoproject/vscode-bitbake
 
+<!--
+
+what you can do with one and what you can do with the other
+plain vim and language server and plugin
+
+like how you did for your neovim talk
+-->
+
 ---
 
 ## vscode-bitbake
 
 Most of the language smart features are provided by the language server
-`language-server-bitbake` from [vscode-bitbake](vscode-bitbake).
+`language-server-bitbake` from [vscode-bitbake].
 
 ---
 
 ## Neovim
 
 Neovim is a fork of Vim with native language server support and Lua.
-The mainanence is overlapping with Neovim and Vim
+The maintenance overlaps between Neovim and Vim
 
 ---
 
 ## Language Servers
+
+<style scoped>
+ul ul { columns: 2; }
+</style>
 
 Language servers provide editor agnostic language support providing common
 language features like:
@@ -66,12 +77,13 @@ language features like:
 - get references
 - rename
 - completion
-- etc
+- diagnostics
+- code actions (quick fix)
 
 ---
 
 You can find a list of some language servers at
-[language server implementations](language-server-implementations).
+[language server implementations][language-server-implementations].
 
 ---
 
@@ -93,7 +105,7 @@ servers.
 Language servers are just applications so they can be installed however you
 typically install things on Linux.
 
-I do recommend installing language servers via [Nix](Nix) since somethings
+I do recommend installing language servers via [Nix] since somethings
 language servers can have conflicting dependencies that Nix will just magically
 solve for you.
 
