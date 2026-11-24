@@ -71,13 +71,18 @@ section h4 {
 
 section ul,
 section ol {
-  margin: 0;
+  margin: 0 0 0.6em;
   padding-left: 1.2em;
 }
 
 section li {
   color: var(--yp-grey);
   font-weight: bold;
+}
+
+section li ul,
+section li ol {
+  margin: 0;
 }
 
 section li::marker {
