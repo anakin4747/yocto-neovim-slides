@@ -12,15 +12,13 @@ Yocto Project *Virtual* Summit 2026.12
 
 ---
 
-# Configuring Neovim for Yocto Development
+<style scoped>
+ul ul { columns: 3; }
+</style>
 
-This talk will cover how to configure Neovim to get language smart features for
-Yocto based projects.
+# Talk Overview
 
-This talk will cover:
-
-- Language server configuration for language smart features for the following
-  languages:
+- Language server configuration for language smart features for:
   - Bash
   - Bitbake
   - CMake
@@ -32,7 +30,7 @@ This talk will cover:
   - WKS
   - autotools
   - bpftrace
-  - systemd service files
+  - systemd units
   - etc
 - Neovim integration for linting with oelint-adv
 - Intelligent go to file features
