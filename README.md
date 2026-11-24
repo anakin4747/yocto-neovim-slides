@@ -133,6 +133,13 @@ vim.lsp.enable('bitbake')
 
 ---
 
+<style scoped>
+section { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 32px; align-content: start; }
+section > p { grid-column: 1 / -1; }
+section pre { font-size: 0.55em; margin: 0; min-width: 0; width: 100%; box-sizing: border-box; }
+section pre:last-of-type { align-self: start; }
+</style>
+
 So for Yocto here is a list of language servers you could use:
 
 ```lua
@@ -154,7 +161,9 @@ local server_commands = {
     wks = { 'wksls' },
     yaml = { 'yaml-language-server', '--stdio' },
 }
+```
 
+```lua
 for filetype, command in pairs(server_commands) do
     vim.lsp.config(filetype, {
         root_markers = { '.git' },
