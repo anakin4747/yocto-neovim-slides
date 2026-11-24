@@ -66,7 +66,7 @@ The maintenance overlaps between Neovim and Vim
 ## Language Servers
 
 <style scoped>
-ul ul { columns: 2; }
+ul { columns: 2; }
 </style>
 
 Language servers provide editor agnostic language support providing common
