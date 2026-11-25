@@ -18,6 +18,9 @@ ul ul { columns: 3; }
 
 # Talk Overview
 
+- Vim features
+- Neovim features
+- My plugin's features
 - Language server configuration for language smart features for:
   - Bash
   - Bitbake
@@ -32,8 +35,7 @@ ul ul { columns: 3; }
   - bpftrace
   - systemd
 - Neovim integration for linting with oelint-adv
-- Intelligent go to file features
-- General Vim tips and tricks for Yocto development
+- Nix for managing Neovim dependencies
 
 [Nix]: https://nixos.org/
 [language-server-implementations]: https://microsoft.github.io/language-server-protocol/implementors/servers/
