@@ -83,8 +83,6 @@ language features like:
 - diagnostics
 - code actions (quick fix)
 
----
-
 You can find a list of some language servers at
 [language server implementations][language-server-implementations].
 
@@ -108,9 +106,9 @@ servers.
 Language servers are just applications so they can be installed however you
 typically install things on Linux.
 
-I do recommend installing language servers via [Nix] since somethings
-language servers can have conflicting dependencies that Nix will just magically
-solve for you.
+I do recommend installing language servers via [Nix] since sometimes language
+servers can have conflicting dependencies that Nix will just magically solve
+for you.
 
 ---
 
@@ -135,7 +133,7 @@ vim.lsp.enable('foo_client_config')
 
 ---
 
-So for `language-server-bitbake` it would look like this:
+So for `language-server-bitbake` it could look like this:
 
 ```lua
 vim.lsp.config('bitbake', {
