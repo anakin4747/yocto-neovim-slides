@@ -1,0 +1,31 @@
+/*
+ * @theme yp-summit-dark
+ * @size 16:9 1280px 720px
+ * @auto-scaling true
+ */
+
+@import 'yp-summit';
+
+:root {
+  color-scheme: dark;
+  --yp-blue: #1cbbef;
+  --yp-dark: #ecf1f3;
+  --yp-grey: #d4d4d3;
+  --yp-amber: #ffc44d;
+  --yp-light: #2a343a;
+}
+
+section {
+  background: linear-gradient(135deg, #2a343a 0%, #192023 70%);
+  color: var(--yp-dark);
+}
+
+section pre {
+  background: var(--yp-light);
+  color: var(--yp-dark);
+}
+
+section :not(pre) > code {
+  background: var(--yp-light);
+  color: var(--yp-dark);
+}
