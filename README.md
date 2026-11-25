@@ -51,17 +51,18 @@ like how you did for your neovim talk
 
 ---
 
+## Neovim
+
+Neovim is a fork of Vim with native language server support and Lua.
+
+The maintenance Neovim and Vim overlap
+
+---
+
 ## vscode-bitbake
 
 Most of the language smart features are provided by the language server
 `language-server-bitbake` from [vscode-bitbake].
-
----
-
-## Neovim
-
-Neovim is a fork of Vim with native language server support and Lua.
-The maintenance overlaps between Neovim and Vim
 
 ---
 
