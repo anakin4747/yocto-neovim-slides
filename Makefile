@@ -1,15 +1,22 @@
 .DEFAULT_GOAL := all
 
-.PHONY: all watch
+.PHONY: all watch init-lua
 
-all: slides.pdf slides-dark.pdf
+all: examples/init.lua slides.pdf slides-dark.pdf
+
+init-lua: examples/init.lua
+
+examples/init.lua: README.md scripts/generate-init.sh
+	scripts/generate-init.sh
 
 watch:
+	scripts/generate-init.sh --watch & \
+	init=$$!; \
 	nix develop --command marp --theme-set theme/yp-summit.css --allow-local-files --pdf --watch README.md -o slides.pdf & \
 	light=$$!; \
 	nix develop --command marp --theme-set theme/yp-summit.css --theme theme/yp-summit-dark.css --allow-local-files --pdf --watch README.md -o slides-dark.pdf & \
 	dark=$$!; \
-	trap 'kill $$light $$dark 2>/dev/null || true' EXIT INT TERM; \
+	trap 'kill $$init $$light $$dark 2>/dev/null || true' EXIT INT TERM; \
 	wait $$light; \
 	light_status=$$?; \
 	wait $$dark; \
