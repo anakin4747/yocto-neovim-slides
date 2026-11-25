@@ -21,7 +21,7 @@
     };
   };
 
-  outputs = { nixpkgs, kconfig-language-server, wksls, dtls, bpfls, ... }:
+  outputs = inputs@{ nixpkgs, ... }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -29,21 +29,25 @@
       language-server-bitbake = pkgs.callPackage ./language-server-bitbake/package.nix { };
       make-ls = pkgs.callPackage ./make-ls/package.nix { };
 
-      languageServers = with pkgs; [
+      inputPackages = builtins.mapAttrs (_: input: input.packages.${system}.default) {
+        inherit (inputs) kconfig-language-server wksls dtls bpfls;
+      };
+
+      languageServers = with pkgs; with inputPackages; [
         autotools-language-server
         awk-language-server
         bash-language-server
         language-server-bitbake
-        bpfls.packages.${system}.default
+        bpfls
         clang-tools
         neocmakelsp
         docker-language-server
-        dtls.packages.${system}.default
-        kconfig-language-server.packages.${system}.default
+        dtls
+        kconfig-language-server
         make-ls
         zuban
         systemd-language-server
-        wksls.packages.${system}.default
+        wksls
         yaml-language-server
       ];
     in
