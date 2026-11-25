@@ -3,10 +3,6 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    make-ls = {
-      url = "path:./make-ls";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     kconfig-language-server = {
       url = "github:anakin4747/kconfig-language-server";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -25,17 +21,13 @@
     };
   };
 
-  outputs = { nixpkgs, make-ls, kconfig-language-server, wksls, dtls, bpfls, ... }:
+  outputs = { nixpkgs, kconfig-language-server, wksls, dtls, bpfls, ... }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
 
       language-server-bitbake = pkgs.callPackage ./language-server-bitbake/package.nix { };
-
-      make-language-server = pkgs.runCommand "make-language-server" { } ''
-        mkdir -p $out/bin
-        ln -s ${make-ls.packages.${system}.default}/bin/make-ls $out/bin/make-language-server
-      '';
+      make-ls = pkgs.callPackage ./make-ls/package.nix { };
 
       languageServers = with pkgs; [
         autotools-language-server
@@ -48,7 +40,7 @@
         docker-language-server
         dtls.packages.${system}.default
         kconfig-language-server.packages.${system}.default
-        make-language-server
+        make-ls
         zuban
         systemd-language-server
         wksls.packages.${system}.default

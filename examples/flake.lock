@@ -99,22 +99,6 @@
         "type": "github"
       }
     },
-    "make-ls": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "path": "./make-ls",
-        "type": "path"
-      },
-      "original": {
-        "path": "./make-ls",
-        "type": "path"
-      },
-      "parent": []
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795234589,
@@ -136,7 +120,6 @@
         "bpfls": "bpfls",
         "dtls": "dtls",
         "kconfig-language-server": "kconfig-language-server",
-        "make-ls": "make-ls",
         "nixpkgs": "nixpkgs",
         "wksls": "wksls"
       }
