@@ -16,7 +16,7 @@
 }
 
 section {
-  background: linear-gradient(135deg, #2a343a 0%, #192023 70%);
+  background-image: linear-gradient(135deg, #2a343a 0%, #192023 70%);
   color: var(--yp-dark);
 }
 
