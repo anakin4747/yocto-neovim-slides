@@ -19,8 +19,15 @@ ul ul { columns: 3; }
 # Talk Overview
 
 - Vim features
+  - set path+=**
+  - gf, v_gf
+  - md5sum piping
+  - !find
+  - terminal multiplexer
 - Neovim features
-- My plugin's features
+  - Man pager
+  - Language server client
+  - terminal multiplexer
 - Language server configuration for language smart features for:
   - Bash
   - Bitbake
@@ -34,20 +41,14 @@ ul ul { columns: 3; }
   - autotools
   - bpftrace
   - systemd
-- Neovim integration for linting with oelint-adv
+- My plugin's features
+  - oelint
+  - language server integration
 - Nix for managing Neovim dependencies
 
 [Nix]: https://nixos.org/
 [language-server-implementations]: https://microsoft.github.io/language-server-protocol/implementors/servers/
 [vscode-bitbake]: https://github.com/yoctoproject/vscode-bitbake
-
-<!--
-
-what you can do with one and what you can do with the other
-plain vim and language server and plugin
-
-like how you did for your neovim talk
--->
 
 ---
 
@@ -60,12 +61,64 @@ like how you did for your neovim talk
 
 Neovim is a fork of Vim with native language server support and Lua.
 
-The maintenance Neovim and Vim overlap
-
 <div class="editor-logos">
   <img src="theme/assets/vim-logo.svg" alt="Vim logo">
   <img src="theme/assets/neovim-logo.svg" alt="Neovim logo">
 </div>
+
+---
+
+## Neovim Config
+
+Neovim can be configured in either Lua or Vimscript:
+```
+~/.config/nvim/init.lua
+~/.config/nvim/init.vim
+```
+Throughout this talk we will build up our init.lua
+
+---
+
+## Neovim Config
+
+I'll start Neovim with no config file to start off
+```sh
+nvim -u NORC
+```
+
+But I do want to at least set this one option:
+
+```vim
+set termguicolors number
+```
+
+---
+
+## Vim Features
+
+Vim provides `gf` and `gF` to go to files under the cursor or `v_gf` and `v_gF`
+for going to files highlighted with visual mode
+
+---
+
+## Vim Features
+
+So here I can put my cursor over this filepath and press `gf` and it will open
+that file:
+
+```
+openembedded-core/meta/recipes-multimedia/pulseaudio/pulseaudio_17.0.bb
+```
+
+I can do the same with highlighting the filepath first and then pressing `gf`.
+
+Then I can jump back and forth with `<C-i>` and `<C-o>`.
+
+---
+
+## Vim Features
+
+But now we can do
 
 ---
 
@@ -95,6 +148,20 @@ language features like:
 
 You can find a list of some language servers at
 [language server implementations][language-server-implementations].
+
+---
+
+## Language Servers
+
+Microsoft created the Language Server Protocol (LSP) to abstract the language
+smart features out of editors so that any editor can make use of those
+features.
+
+https://microsoft.github.io/language-server-protocol/
+
+*But VSCode for some reason requires language servers to have VSCode extensions
+to make use of them. So now every language server needs a VSCode extension for
+people to use it in VSCode.*
 
 ---
 
@@ -156,6 +223,8 @@ vim.lsp.enable('bitbake')
 
 ---
 
+### Example LSP Client Config
+
 <style scoped>
 section { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 32px; align-content: start; }
 section > p { grid-column: 1 / -1; }
@@ -163,10 +232,11 @@ section pre { font-size: 0.55em; margin: 0; min-width: 0; width: 100%; box-sizin
 section pre:last-of-type { align-self: start; }
 </style>
 
-So for Yocto here is a list of language servers you could use:
+So for Yocto here is a possible list of language servers you could use:
 
 ```lua
 local server_commands = {
+    -- key: filetype value: command
     automake = { 'autotools-language-server' },
     awk = { 'awk-language-server' },
     sh = { 'bash-language-server', 'start' },
@@ -196,3 +266,14 @@ for filetype, command in pairs(server_commands) do
     vim.lsp.enable(filetype)
 end
 ```
+
+---
+
+## Keybinding Glossary
+
+- `<C-o>` jump out (think back arrow in browser)
+- `<C-i>` jump in (think forward arrow in browser)
+- `gf` go to file
+- `gF` go to file respecting line number specified
+- `v_gf` visual mode go to file
+- `v_gF` visual mode go to file respecting line number specified
