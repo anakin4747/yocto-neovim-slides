@@ -51,11 +51,21 @@ like how you did for your neovim talk
 
 ---
 
+<style scoped>
+.editor-logos { display: flex; gap: 64px; justify-content: center; margin-top: 32px; }
+.editor-logos img { height: 200px; width: auto; }
+</style>
+
 ## Neovim
 
 Neovim is a fork of Vim with native language server support and Lua.
 
 The maintenance Neovim and Vim overlap
+
+<div class="editor-logos">
+  <img src="theme/assets/vim-logo.svg" alt="Vim logo">
+  <img src="theme/assets/neovim-logo.svg" alt="Neovim logo">
+</div>
 
 ---
 
