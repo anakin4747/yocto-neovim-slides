@@ -1,74 +1,31 @@
----
-marp: true
-theme: yp-summit
-paginate: true
----
 
-<!-- _class: title -->
-
-# Configuring Neovim for Yocto Development
+# <!-- {{{ --> Configuring Neovim for Yocto Development
 
 Yocto Project Virtual Summit 2026.12
 
----
+Anakin Childerhose
 
-<style scoped>
-ul ul { columns: 3; }
-</style>
+<!-- }}} -->
 
-# Talk Overview
+# <!-- {{{ --> Talk Overview
 
 - Vim features
-  - set path+=**
-  - gf, v_gf
-  - md5sum piping
-  - !find
-  - terminal multiplexer
 - Neovim features
-  - Man pager
-  - Language server client
-  - terminal multiplexer
 - Language server configuration for language smart features for:
-  - Bash
-  - Bitbake
-  - CMake
-  - Devicetree
-  - Kconfig
-  - Make
-  - Meson
-  - Python
-  - WKS
-  - autotools
-  - bpftrace
-  - systemd
+   autotools, bash, bitbake, bpftrace, cmake, devicetree,
+   kconfig, make, meson, python, systemd, and wks
 - My plugin's features
-  - oelint
-  - language server integration
 - Nix for managing Neovim dependencies
 
-[Nix]: https://nixos.org/
-[language-server-implementations]: https://microsoft.github.io/language-server-protocol/implementors/servers/
-[vscode-bitbake]: https://github.com/yoctoproject/vscode-bitbake
+<!-- }}} -->
 
----
-
-<style scoped>
-.editor-logos { display: flex; gap: 64px; justify-content: center; margin-top: 32px; }
-.editor-logos img { height: 200px; width: auto; }
-</style>
-
-## Neovim
+# <!-- {{{ --> Neovim
 
 Neovim is a fork of Vim with native language server support and Lua.
 
-<div class="editor-logos">
-  <img src="theme/assets/vim-logo.svg" alt="Vim logo">
-  <img src="theme/assets/neovim-logo.svg" alt="Neovim logo">
-</div>
+<!-- }}} -->
 
----
-
-## Neovim Config
+# <!-- {{{ --> Neovim Config
 
 Neovim can be configured in either Lua or Vimscript:
 ```
@@ -77,31 +34,12 @@ Neovim can be configured in either Lua or Vimscript:
 ```
 Throughout this talk we will build up our init.lua
 
----
+<!-- }}} -->
 
-## Neovim Config
-
-I'll start Neovim with no config file to start off
-```sh
-nvim -u NORC
-```
-
-But I do want to at least set this one option:
-
-```vim
-set termguicolors number
-```
-
----
-
-## Vim Features
+# <!-- {{{ --> Vim Features
 
 Vim provides `gf` and `gF` to go to files under the cursor or `v_gf` and `v_gF`
-for going to files highlighted with visual mode
-
----
-
-## Vim Features
+for going to files highlighted with visual mode.
 
 So here I can put my cursor over this filepath and press `gf` and it will open
 that file:
@@ -114,13 +52,141 @@ I can do the same with highlighting the filepath first and then pressing `gf`.
 
 Then I can jump back and forth with `<C-i>` and `<C-o>`.
 
----
+From there now we can also press `gf` on the included file:
 
-## Vim Features
+```bitbake
+require pulseaudio.inc
+```
 
-But now we can do
+And it works as well but when we go to press `gf` on one of the file URIs:
 
----
+```bitbake
+SRC_URI = "http://www.freedesktop.org/software/pulseaudio/releases/${BP}.tar.xz \
+           file://0001-client-conf-Add-allow-autospawn-for-root.patch \
+```
+
+It doesn't work. It creates a new file with that name. Why?
+
+How come it worked for the inc file but not the patch?
+
+The answer is a Vim option called `'path'`.
+
+Note that I use single quotes because that is Vim notation for options. See the
+help with:
+
+```vim
+:help options
+:help 'option'
+:help notation
+```
+
+We can see its value with the following command:
+```vim
+:set path?
+```
+
+We can get help with the following command to better understand what the value
+of `'path'` means:
+```vim
+:help 'path'
+```
+
+My recommendation is to make `'path'` recursively search for files. That why it
+will work for the file URI.
+
+You can make `'path'` recursive by adding `**` to the list:
+```vim
+:set path+=**
+```
+Or in Lua like so:
+```lua
+vim.opt.path:append({ "**" })
+```
+
+Now let's try again:
+
+```
+openembedded-core/meta/recipes-multimedia/pulseaudio/pulseaudio_17.0.bb
+```
+
+Now that we have recursive `gf` and friends we have also unlocked some other
+great Yocto features.
+
+Let's go into this next file and see where else `gf` can be used:
+
+```
+openembedded-core/meta/recipes-multimedia/alsa/alsa-utils_1.2.16.bb:18
+```
+
+Putting your cursor on any bbclass and pressing `gf` now works to find the
+associated bbclass file:
+
+```bitbake
+inherit autotools gettext pkgconfig manpages
+```
+
+The reason this works is thanks to another Vim option called `'suffixesadd'`:
+```vim
+:help 'suffixesadd'
+:set suffixesadd?
+```
+
+This was likely already set by Vim plugins that came with your Neovim or Vim
+installation.
+
+You can see which Vim plugins have been loaded so far with the `:scriptnames`
+command and we can use the `:filter` command to filter its output for the
+string `bitbake`:
+
+```vim
+:filter bitbake scriptnames
+" essentially just `scriptnames | grep bitbake`
+
+" pastes the output:
+:put =execute('filter bitbake scriptnames')
+" 29: /nix/store/rfdfmw6rw9mj84g9kc8nkcmjfsxdm5wr-neovim-unwrapped-0976ce2/share/nvim/runtime/ftplugin/bitbake.vim
+" 30: /nix/store/rfdfmw6rw9mj84g9kc8nkcmjfsxdm5wr-neovim-unwrapped-0976ce2/share/nvim/runtime/indent/bitbake.vim
+" 32: /nix/store/rfdfmw6rw9mj84g9kc8nkcmjfsxdm5wr-neovim-unwrapped-0976ce2/share/nvim/runtime/syntax/bitbake.vim
+
+" $VIMRUNTIME/share/nvim/runtime/ftplugin/bitbake.vim
+" $VIMRUNTIME/share/nvim/runtime/indent/bitbake.vim
+" $VIMRUNTIME/share/nvim/runtime/syntax/bitbake.vim
+
+:help $VIMRUNTIME
+```
+
+So that now works for .bb and .bbclass extensions but not when there are
+versions in the file path for .bb files. So this sometimes works for `DEPENDS`
+and `RDEPENDS`.
+
+    foo.bb works
+    foo_git.bb doesn't work
+    foo_%.bb doesn't work
+
+The next Vim feature I want to point out for Yocto development is `:!`.
+
+This is a feature that allows you to pipe your highlighted text to a command.
+
+This can be useful for taking a md5sum of a licence that makes up a portion of
+a file.
+
+```vim
+:'<,'>!find files
+
+Or populating SRC_URI from the output of `:'<,'>!find files`
+
+- md5sum piping
+- !find
+- terminal multiplexer
+
+<!-- }}} -->
+
+## Neovim Features
+
+    - Man pager
+    - Man pages without any config in bb files
+    - Language server client
+    - terminal multiplexer
 
 ## vscode-bitbake
 
