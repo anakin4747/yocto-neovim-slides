@@ -1,5 +1,5 @@
 
-# <!-- {{{ --> Configuring Neovim for Yocto Development
+# <!-- {{{ --> CONFIGURING NEOVIM FOR YOCTO DEVELOPMENT
 
 Yocto Project Virtual Summit 2026.12
 
@@ -7,7 +7,7 @@ Anakin Childerhose
 
 <!-- }}} -->
 
-# <!-- {{{ --> Talk Overview
+# <!-- {{{ --> TALK OVERVIEW
 
 - Vim features
 - Neovim features
@@ -19,13 +19,13 @@ Anakin Childerhose
 
 <!-- }}} -->
 
-# <!-- {{{ --> Neovim
+# <!-- {{{ --> NEOVIM
 
 Neovim is a fork of Vim with native language server support and Lua.
 
 <!-- }}} -->
 
-# <!-- {{{ --> Neovim Config
+# <!-- {{{ --> NEOVIM CONFIG
 
 Neovim can be configured in either Lua or Vimscript:
 ```
@@ -36,7 +36,7 @@ Throughout this talk we will build up our init.lua
 
 <!-- }}} -->
 
-# <!-- {{{ --> Vim Features
+# <!-- {{{ --> VIM FEATURES
 
 Vim provides `gf` and `gF` to go to files under the cursor or `v_gf` and `v_gF`
 for going to files highlighted with visual mode.
@@ -69,10 +69,14 @@ It doesn't work. It creates a new file with that name. Why?
 
 How come it worked for the inc file but not the patch?
 
+<!-- }}} -->
+
+# <!-- {{{ --> VIM FEATURES: `'path'`
+
 The answer is a Vim option called `'path'`.
 
 Note that I use single quotes because that is Vim notation for options. See the
-help with:
+help with these:
 
 ```vim
 :help options
@@ -97,10 +101,11 @@ will work for the file URI.
 You can make `'path'` recursive by adding `**` to the list:
 ```vim
 :set path+=**
+:set path?
 ```
-Or in Lua like so:
+Or in Lua:
 ```lua
-vim.opt.path:append({ "**" })
+vim.o.path = ".,,**"
 ```
 
 Now let's try again:
@@ -125,9 +130,15 @@ associated bbclass file:
 inherit autotools gettext pkgconfig manpages
 ```
 
+<!-- }}} -->
+
+# <!-- {{{ --> VIM FEATURES: `'suffixesadd'`
+
 The reason this works is thanks to another Vim option called `'suffixesadd'`:
 ```vim
 :help 'suffixesadd'
+
+" empty in *.md filetypes
 :set suffixesadd?
 ```
 
@@ -139,10 +150,13 @@ command and we can use the `:filter` command to filter its output for the
 string `bitbake`:
 
 ```vim
-:filter bitbake scriptnames
-" essentially just `scriptnames | grep bitbake`
+" see loaded vim or lua scripts
+:scriptnames
 
-" pastes the output:
+" essentially just `scriptnames | grep bitbake`
+:filter bitbake scriptnames
+
+" paste the output:
 :put =execute('filter bitbake scriptnames')
 " 29: /nix/store/rfdfmw6rw9mj84g9kc8nkcmjfsxdm5wr-neovim-unwrapped-0976ce2/share/nvim/runtime/ftplugin/bitbake.vim
 " 30: /nix/store/rfdfmw6rw9mj84g9kc8nkcmjfsxdm5wr-neovim-unwrapped-0976ce2/share/nvim/runtime/indent/bitbake.vim
@@ -162,44 +176,69 @@ and `RDEPENDS`.
     foo.bb works
     foo_git.bb doesn't work
     foo_%.bb doesn't work
+    foo_1.2.3.bb doesn't work
 
-The next Vim feature I want to point out for Yocto development is `:!`.
+Because its just adding the suffix and testing only that.
+
+<!-- }}} -->
+
+# <!-- {{{ --> VIM FEATURES: `:!` COMMANDS
+
+The next Vim feature I want to point out for Yocto development is `:!`
+commands.
 
 This is a feature that allows you to pipe your highlighted text to a command.
 
 This can be useful for taking a md5sum of a licence that makes up a portion of
-a file.
+a file:
 
 ```vim
-:'<,'>!find files
+:'<,'>!md5sum
+```
 
-Or populating SRC_URI from the output of `:'<,'>!find files`
+Or populating SRC_URI from the output of `:'<,'>!find files`:
 
-- md5sum piping
-- !find
-- terminal multiplexer
+```bitbake
+SRC_URI:append = " \
+
+"
+```
 
 <!-- }}} -->
 
-## Neovim Features
+# <!-- {{{ --> VIM FEATURES: TERMINAL MULTIPLEXER
 
-    - Man pager
-    - Man pages without any config in bb files
-    - Language server client
-    - terminal multiplexer
+It is sick! Check it out!
 
-## vscode-bitbake
+```vim
+:terminal
+```
 
-Most of the language smart features are provided by the language server
-`language-server-bitbake` from [vscode-bitbake].
+But that needs config as well.
 
----
+It has completely replaced tmux for me.
 
-## Language Servers
+<!-- }}} -->
 
-<style scoped>
-ul { columns: 2; }
-</style>
+# <!-- {{{ --> NEOVIM FEATURES: MAN PAGER
+
+Neovim has a great man pager:
+
+```vim
+:Man
+```
+
+And by default in bitbake files its mapped to `K`:
+
+```
+openembedded-core/meta/recipes-multimedia/libpng/libpng_1.6.59.bb:49
+```
+
+Works in many languages out of the box like bitbake, C, C++, bash, etc.
+
+<!-- }}} -->
+
+# <!-- {{{ --> LANGUAGE SERVERS
 
 Language servers provide editor agnostic language support providing common
 language features like:
@@ -212,26 +251,27 @@ language features like:
 - diagnostics
 - code actions (quick fix)
 
-You can find a list of some language servers at
-[language server implementations][language-server-implementations].
+You can find a list of some language servers at:
 
----
+    https://microsoft.github.io/language-server-protocol/implementors/servers/
 
-## Language Servers
+<!-- }}} -->
+
+# <!-- {{{ --> LANGUAGE SERVERS
 
 Microsoft created the Language Server Protocol (LSP) to abstract the language
 smart features out of editors so that any editor can make use of those
 features.
 
-https://microsoft.github.io/language-server-protocol/
+    https://microsoft.github.io/language-server-protocol/
 
 *But VSCode for some reason requires language servers to have VSCode extensions
 to make use of them. So now every language server needs a VSCode extension for
 people to use it in VSCode.*
 
----
+<!-- }}} -->
 
-### Editor Support for Language Servers
+# <!-- {{{ --> EDITOR SUPPORT FOR LANGUAGE SERVERS
 
 VSCode requires an extension to use language servers while Neovim can use
 language servers directly without a plugin.
@@ -242,20 +282,28 @@ with Neovim you just install the language servers directly.
 Neovim plugins are more used for functionality that you can't get from language
 servers.
 
----
+<!-- }}} -->
 
-### Language Server Installation
+# <!-- {{{ --> LANGUAGE SERVER INSTALLATION
 
 Language servers are just applications so they can be installed however you
 typically install things on Linux.
 
-I do recommend installing language servers via [Nix] since sometimes language
+I do recommend installing language servers via Nix since sometimes language
 servers can have conflicting dependencies that Nix will just magically solve
 for you.
 
----
+<!-- }}} -->
 
-### Language Server Configuration
+# <!-- {{{ --> vscode-bitbake
+
+Most of the language smart features are provided by the language server
+`language-server-bitbake` from
+[vscode-bitbake](https://github.com/yoctoproject/vscode-bitbake).
+
+<!-- }}} -->
+
+# <!-- {{{ --> LANGUAGE SERVER CONFIGURATION
 
 Essentially to start a language server you just need to tell your editor how to
 run the language server, where to run it, and what filetypes this language
@@ -274,8 +322,6 @@ vim.lsp.config('foo_client_config', {
 vim.lsp.enable('foo_client_config')
 ```
 
----
-
 So for `language-server-bitbake` it could look like this:
 
 ```lua
@@ -287,16 +333,9 @@ vim.lsp.config('bitbake', {
 vim.lsp.enable('bitbake')
 ```
 
----
+<!-- }}} -->
 
-### Example LSP Client Config
-
-<style scoped>
-section { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 32px; align-content: start; }
-section > p { grid-column: 1 / -1; }
-section pre { font-size: 0.55em; margin: 0; min-width: 0; width: 100%; box-sizing: border-box; }
-section pre:last-of-type { align-self: start; }
-</style>
+# <!-- {{{ --> EXAMPLE LSP CLIENT CONFIG
 
 So for Yocto here is a possible list of language servers you could use:
 
@@ -320,9 +359,7 @@ local server_commands = {
     wks = { 'wksls' },
     yaml = { 'yaml-language-server', '--stdio' },
 }
-```
 
-```lua
 for filetype, command in pairs(server_commands) do
     vim.lsp.config(filetype, {
         root_markers = { '.git' },
@@ -333,13 +370,16 @@ for filetype, command in pairs(server_commands) do
 end
 ```
 
----
+<!-- }}} -->
 
-## Keybinding Glossary
+# <!-- {{{ --> Keybinding Glossary
 
+- `K` hover or help or man pages
 - `<C-o>` jump out (think back arrow in browser)
 - `<C-i>` jump in (think forward arrow in browser)
 - `gf` go to file
 - `gF` go to file respecting line number specified
 - `v_gf` visual mode go to file
 - `v_gF` visual mode go to file respecting line number specified
+
+<!-- }}} -->
