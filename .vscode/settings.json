@@ -1,0 +1,5 @@
+{
+    "bitbake.pathToBuildFolder": "${workspaceFolder}/build",
+    "bitbake.pathToEnvScript": "${workspaceFolder}/openembedded-core/oe-init-build-env",
+    "bitbake.pathToBitbakeFolder": "${workspaceFolder}/bitbake"
+} 

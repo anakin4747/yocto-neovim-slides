@@ -1,0 +1,5 @@
+config HELLO_WORLD
+    tristate "Hello World"
+    default m
+    help
+      Say hello to the world.

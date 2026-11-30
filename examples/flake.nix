@@ -45,6 +45,7 @@
         dtls
         kconfig-language-server
         make-ls
+	mesonlsp
         zuban
         systemd-language-server
         wksls

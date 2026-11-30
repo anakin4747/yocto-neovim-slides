@@ -236,6 +236,8 @@ openembedded-core/meta/recipes-multimedia/libpng/libpng_1.6.59.bb:49
 
 Works in many languages out of the box like bitbake, C, C++, bash, etc.
 
+Note that when you have a language server setup, Neovim rebinds `K` to hover.
+
 <!-- }}} -->
 
 # <!-- {{{ --> LANGUAGE SERVERS
@@ -346,18 +348,21 @@ local server_commands = {
     awk = { 'awk-language-server' },
     sh = { 'bash-language-server', 'start' },
     bitbake = { 'language-server-bitbake', '--stdio' },
-    bpftrace = { 'bpfls' },
     c = { 'clangd' },
     cmake = { "neocmakelsp", "stdio" },
     cpp = { 'clangd' },
     dockerfile = { 'docker-language-server', 'start', '--stdio' },
-    dts = { 'anakins-dtls' },
-    kconfig = { 'kconfig-language-server' },
     make = { 'make-ls' },
+    meson = { 'mesonlsp', '--lsp' },
     python = { 'zuban', 'server' },
     systemd = { 'systemd-language-server' },
-    wks = { 'wksls' },
     yaml = { 'yaml-language-server', '--stdio' },
+
+    -- my language servers
+    bpftrace = { 'bpfls' },
+    dts = { 'anakins-dtls' },
+    kconfig = { 'kconfig-language-server' },
+    wks = { 'wksls' },
 }
 
 for filetype, command in pairs(server_commands) do
@@ -370,16 +375,64 @@ for filetype, command in pairs(server_commands) do
 end
 ```
 
-<!-- }}} -->
+Now we can check the health of our language server configs with the following
+command:
 
-# <!-- {{{ --> Keybinding Glossary
-
-- `K` hover or help or man pages
-- `<C-o>` jump out (think back arrow in browser)
-- `<C-i>` jump in (think forward arrow in browser)
-- `gf` go to file
-- `gF` go to file respecting line number specified
-- `v_gf` visual mode go to file
-- `v_gF` visual mode go to file respecting line number specified
+```vim
+:checkhealth vim.lsp
+```
 
 <!-- }}} -->
+
+# <!-- {{{ --> USING YOUR LANGUAGE SERVERS
+
+I recommend using the default keybindings for language servers since it makes
+it easy to use when you don't have your full config like on someone else's
+machine.
+
+```vim
+:help lsp-defaults
+```
+
+- autotools  openembedded-core/meta/recipes-extended/bzip2/bzip2/Makefile.am
+- bitbake    openembedded-core/meta/recipes-graphics/wayland/weston_16.0.2.bb
+- bpftrace   files/hello.bt
+- c          openembedded-core/meta/recipes-devtools/qemu/qemu-helper/qemu-oe-bridge-helper.c
+- cmake      openembedded-core/meta/lib/oeqa/sdkext/files/myapp_cmake/CMakeLists.txt
+- devicetree openembedded-core/meta-selftest/recipes-test/ext-dtb/files/test-ext.dts
+- kconfig    files/Kconfig
+- make       openembedded-core/meta/lib/oeqa/sdkext/files/myapp/Makefile
+- meson      openembedded-core/meta-selftest/recipes-test/cpp/files/meson.build
+- python     openembedded-core/meta/lib/oeqa/utils/httpserver.py
+- shell      openembedded-core/meta/recipes-core/initrdscripts/files/init-install-efi-testfs.sh
+- systemd    openembedded-core/meta/recipes-connectivity/bind/bind/named.service
+- wksls      openembedded-core/meta/files/wic/sdimage-bootpart.wks
+
+<!-- }}} -->
+
+# <!-- {{{ --> CONNECTING BITBAKE, BASH, AND PYTHON
+
+The `vscode-bitbake` project has the language server but also client side code
+that is specific to VSCode. The language server relies on some of these client
+side features.
+
+So to get more of these features in Neovim, Neovim needs some of that client
+side code.
+
+That's why I wrote my Yocto plugin `yocto.nvim`.
+
+You can install the plugin with the new `vim.pack` builtin plugin manager:
+```lua
+vim.pack.add({
+    "https://github.com/anakin4747/yocto.nvim"
+})
+```
+
+The plugin will use `.vscode/settings.json` for configuring where to tell it
+where your build folder is, where oe-init script is, and where bitbake is.
+
+    ./openembedded-core/meta/recipes-devtools/perl/perl_5.44.0.bb
+    ./openembedded-core/meta/recipes-multimedia/x264/x264_git.bb
+
+<!-- }}} -->
+
